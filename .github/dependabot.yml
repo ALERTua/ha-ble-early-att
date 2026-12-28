@@ -1,0 +1,12 @@
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    allow:
+      # only the shared workflows of the owner; the other actions stay at the version that their line names
+      - dependency-name: "ALERTua/ci-workflows*"
