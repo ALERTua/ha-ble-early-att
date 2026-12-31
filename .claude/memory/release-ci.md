@@ -20,5 +20,5 @@ metadata:
 
 - Dependabot security updates are on for this repository.
 - The integration has no runtime requirements (`"requirements": []` in `manifest.json`). Each package of `uv.lock` serves only the tests and the tools, so an alert for it does not reach a user.
-- `pytest-homeassistant-custom-component` pins one `homeassistant` release, and `homeassistant` pins packages such as `pillow`. A Dependabot PR that raises such a pin makes uv lower the whole test stack, for example to pytest 6.2.2, and the Checks workflow fails.
-- Close such a PR, and dismiss its alerts with the reason `tolerable_risk`. The pin moves with the next release of `pytest-homeassistant-custom-component`. Then run `just upgrade`.
+- `pytest-homeassistant` pins one `homeassistant` release, and `homeassistant` pins packages such as `pillow`. A Dependabot PR cannot raise such a pin without a new release of both packages.
+- Close such a PR, and dismiss its alerts with the reason `tolerable_risk`. The pin moves with the next release of `pytest-homeassistant`. Then run `just upgrade`.

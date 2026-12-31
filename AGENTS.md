@@ -13,7 +13,7 @@ This is a HACS integration, **not** a standalone Python library.
 ## Repository layout
 
 - `custom_components/ble_early_att/` — the integration package (domain: `ble_early_att`): `watcher.py` (pure logic, no I/O), `monitor.py` (sockets and timers), `config_flow.py`, `diagnostics.py`, `sensor.py`.
-- `tests/` — pytest suite (`pytest-asyncio`, `pytest-homeassistant-custom-component`).
+- `tests/` — pytest suite (`pytest-asyncio`, `pytest-homeassistant`).
 - `conftest.py` — loads the Home Assistant test plugin, also on Windows (see "Testing").
 - `script/update_version.py` — bumps the version (see gotcha below).
 - `plans/` — the plans. Git ignores this folder.
@@ -51,10 +51,10 @@ The pre-commit hooks also run the full test suite, so each commit runs it. They 
 
 ## Testing
 
-- The tests run with [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component). It gives the fixtures of the Home Assistant core tests, for example `hass`. For a test that sets up the integration, use the `hass` fixture.
+- The tests run with [pytest-homeassistant](https://github.com/home-assistant/core/tree/dev/packages/pytest-homeassistant). It gives the fixtures of the Home Assistant core tests, for example `hass`. For a test that sets up the integration, use the `hass` fixture.
 - Put the shared fixtures into `tests/conftest.py`. A test module never imports another test module.
 - The plugin blocks sockets and DNS in each test. A test of the monitor uses a socket pair and no real Bluetooth.
-- Home Assistant does not run on Windows, and the plugin does not load there on its own. The root `conftest.py` makes it load. Its docstring tells why `addopts` in `pyproject.toml` has `-p no:homeassistant`, and a comment in `pyproject.toml` tells why each test gets a new event loop. Read both before you change these settings.
+- Home Assistant does not run on Windows, and the plugin does not load there on its own. The root `conftest.py` makes it load. Its docstring tells why `addopts` in `pyproject.toml` has `-p no:pytest_homeassistant`, and a comment in `pyproject.toml` tells why each test gets a new event loop. Read both before you change these settings.
 - **Tests work around the code, not the reverse.** Do **not** compromise or add logic to production code merely to satisfy tests. When the test/non-production environment differs, absorb that difference inside the test code.
 - Async tests use `asyncio_mode = "auto"` with a new event loop for each test.
 

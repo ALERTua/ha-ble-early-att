@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.ble_early_att.const import DOMAIN
 from custom_components.ble_early_att.monitor import EarlyAttMonitor
